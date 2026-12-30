@@ -60,7 +60,7 @@ export class WorkerTwinAgent implements Agent<WorkerTwinQuery, WorkerTwinRespons
     const isSupportedDeterministicQuery = groundedResult.verificationBadge !== 'INSUFFICIENT_EVIDENCE';
 
     // If Bedrock is available, use AI for natural language reasoning
-    if (this.bedrock) {
+    if (this.bedrock && isSupportedDeterministicQuery) {
       try {
         const userPrompt = generateWorkerTwinUserPrompt({
           workerId: input.workerId,
@@ -114,13 +114,18 @@ export class WorkerTwinAgent implements Agent<WorkerTwinQuery, WorkerTwinRespons
           const { getEvidence } = await import('./tools/index.ts');
           const allKnownEvidence = await getEvidence(input.workerId);
           const knownEvidenceIds = new Set(allKnownEvidence.map((e) => e.id));
+          const authoritativeEvidenceIds = new Set(groundedResult.evidenceIds ?? []);
 
           let hasInvalidEvidenceId = false;
+          let hasUnrelatedEvidenceId = false;
           if (Array.isArray(candidate.evidenceIds)) {
             for (const id of candidate.evidenceIds) {
               if (!knownEvidenceIds.has(id)) {
                 hasInvalidEvidenceId = true;
                 break;
+              }
+              if (!authoritativeEvidenceIds.has(id)) {
+                hasUnrelatedEvidenceId = true;
               }
             }
           }
@@ -156,9 +161,20 @@ export class WorkerTwinAgent implements Agent<WorkerTwinQuery, WorkerTwinRespons
           if (candidate.verificationBadge && candidate.verificationBadge !== groundedResult.verificationBadge) {
             contradictsVerificationBadge = true;
           }
+          const contradictsEvidenceStatus =
+            candidate.isEvidenceBacked !== groundedResult.isEvidenceBacked;
 
           // 4. Query-specific deterministic fact validation:
           let contradictsAuthoritativeFacts = false;
+
+          const authoritativeText = `${groundedResult.answer} ${groundedResult.calculationDetails || ''}`;
+          const knownMoney = new Set(
+            authoritativeText.match(/₹\s*[\d,]+(?:\.\d+)?/g)?.map((amount) => amount.replace(/[^\d.]/g, '')) || []
+          );
+          const unsupportedMoney = candidate.answer.match(/₹\s*[\d,]+(?:\.\d+)?/g)?.some(
+            (amount) => !knownMoney.has(amount.replace(/[^\d.]/g, ''))
+          ) ?? false;
+          if (unsupportedMoney) contradictsAuthoritativeFacts = true;
 
           // A. Take-home earnings query
           const isTakeHomeQuery =
@@ -241,15 +257,6 @@ export class WorkerTwinAgent implements Agent<WorkerTwinQuery, WorkerTwinRespons
             ].some((phrase) => candidateAnswerLower.includes(phrase));
             if (deniesRecordedDelay) contradictsAuthoritativeFacts = true;
 
-            const knownMoney = new Set(
-              `${groundedResult.answer} ${groundedResult.calculationDetails || ''}`
-                .match(/₹\s*[\d,]+(?:\.\d+)?/g)?.map((amount) => amount.replace(/[^\d.]/g, '')) || []
-            );
-            const unsupportedMoney = candidate.answer.match(/₹\s*[\d,]+(?:\.\d+)?/g)?.some(
-              (amount) => !knownMoney.has(amount.replace(/[^\d.]/g, ''))
-            ) ?? false;
-            if (unsupportedMoney) contradictsAuthoritativeFacts = true;
-
             const knownTimes = new Set(
               `${groundedResult.answer} ${groundedResult.calculationDetails || ''}`.match(/\b\d{1,2}:\d{2}\b/g) || []
             );
@@ -307,21 +314,14 @@ export class WorkerTwinAgent implements Agent<WorkerTwinQuery, WorkerTwinRespons
             }
           }
 
-          // 5. Unsupported query guard: never allow Bedrock to invent an answer for questions lacking evidence
-          let fabricatedUnsupportedAnswer = false;
-          if (!isSupportedDeterministicQuery) {
-            if (candidate.verificationBadge !== 'INSUFFICIENT_EVIDENCE' || candidate.isEvidenceBacked === true) {
-              fabricatedUnsupportedAnswer = true;
-            }
-          }
-
           const semanticValidationPassed =
             !hasInvalidEvidenceId &&
+            !hasUnrelatedEvidenceId &&
             !claimsEvidenceBackedWithoutEvidence &&
             !containsHallucination &&
             !contradictsVerificationBadge &&
-            !contradictsAuthoritativeFacts &&
-            !fabricatedUnsupportedAnswer;
+            !contradictsEvidenceStatus &&
+            !contradictsAuthoritativeFacts;
 
           if (semanticValidationPassed) {
             // Adopt authoritative grounding metadata to ensure complete precision
@@ -340,7 +340,7 @@ export class WorkerTwinAgent implements Agent<WorkerTwinQuery, WorkerTwinRespons
           }
 
           console.warn(
-            `[WorkerTwinAgent] Bedrock response failed semantic grounding validation (hasInvalidEvidenceId=${hasInvalidEvidenceId}, containsHallucination=${containsHallucination}, contradictsVerificationBadge=${contradictsVerificationBadge}, contradictsAuthoritativeFacts=${contradictsAuthoritativeFacts}, fabricatedUnsupportedAnswer=${fabricatedUnsupportedAnswer}). Discarding Bedrock response and using deterministic grounded resolution.`
+            `[WorkerTwinAgent] Bedrock response failed semantic grounding validation (hasInvalidEvidenceId=${hasInvalidEvidenceId}, hasUnrelatedEvidenceId=${hasUnrelatedEvidenceId}, containsHallucination=${containsHallucination}, contradictsVerificationBadge=${contradictsVerificationBadge}, contradictsEvidenceStatus=${contradictsEvidenceStatus}, contradictsAuthoritativeFacts=${contradictsAuthoritativeFacts}). Discarding Bedrock response and using deterministic grounded resolution.`
           );
         } else {
           // Log schema validation failure

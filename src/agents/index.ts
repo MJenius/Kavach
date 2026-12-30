@@ -1,4 +1,5 @@
 export * from './types.ts';
+export * from './router.ts';
 export * from './forensics-agent.ts';
 export * from './earnings-agent.ts';
 export * from './policy-agent.ts';

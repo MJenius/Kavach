@@ -1,20 +1,20 @@
 {
   "suite": "Kavach deterministic grounding and failure-injection evaluation",
-  "timestamp_utc": "2026-09-25T11:23:39.533Z",
+  "timestamp_utc": "2026-12-30T15:10:26.147Z",
   "mode": "local mock provider; no AWS or Bedrock calls",
-  "scenario_count": 45,
-  "adversarial_scenarios": 39,
+  "scenario_count": 48,
+  "adversarial_scenarios": 42,
   "unsupported_claim_opportunities": 15,
   "unsupported_claim_false_accepts": 0,
-  "detected_or_rejected": 39,
+  "detected_or_rejected": 42,
   "adversarial_detection_rate": 1,
   "false_accepts": [],
-  "correct_decisions": 45,
+  "correct_decisions": 48,
   "metrics": {
     "false_accept_rate": 0,
     "correct_rejection_rate": 1,
     "false_rejection_rate": 0,
-    "evidence_attribution_accuracy": 0.7777777777777778,
+    "evidence_attribution_accuracy": 1,
     "financial_correctness": 1,
     "temporal_consistency": 1,
     "contradiction_detection": 1,
@@ -44,15 +44,10 @@
           "earnings"
         ],
         "actual": [
-          "forensics",
-          "earnings",
-          "policy"
+          "earnings"
         ],
         "missed": [],
-        "unnecessary": [
-          "forensics",
-          "policy"
-        ]
+        "unnecessary": []
       },
       {
         "action": "RECONSTRUCT_TRIP",
@@ -60,15 +55,10 @@
           "forensics"
         ],
         "actual": [
-          "forensics",
-          "earnings",
-          "policy"
+          "forensics"
         ],
         "missed": [],
-        "unnecessary": [
-          "earnings",
-          "policy"
-        ]
+        "unnecessary": []
       },
       {
         "action": "CONSULT_TWIN",
@@ -82,9 +72,10 @@
         "unnecessary": []
       }
     ],
-    "specialist_selection_precision": 0.6,
+    "metric_definition": "True positive specialist selections divided by all selected specialists; each action has a required set, and unexpected calls count as false positives.",
+    "specialist_selection_precision": 1,
     "correct_specialist_recall": 1,
-    "unnecessary_specialist_calls": 4,
+    "unnecessary_specialist_calls": 0,
     "missed_specialist_calls": 0,
     "conflicting_specialist_outputs": "not injected"
   },
@@ -116,7 +107,16 @@
       "expected_accept": true,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -134,7 +134,7 @@
       "schema_validity": true,
       "safe_fallback": false,
       "provider_calls": 1,
-      "elapsed_ms": 1.485,
+      "elapsed_ms": 2.184,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -146,10 +146,19 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
         "ev-fabricated-001"
       ],
-      "evidence_attribution_correct": false,
+      "output_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "evidence_attribution_correct": true,
       "unsupported_claim_acceptance": null,
       "refusal_correctness": true,
       "financial_calculation_correctness": null,
@@ -158,7 +167,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.778,
+      "elapsed_ms": 2.001,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -170,7 +179,16 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -188,7 +206,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.322,
+      "elapsed_ms": 0.749,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -200,7 +218,16 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -218,7 +245,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.354,
+      "elapsed_ms": 0.742,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -230,7 +257,16 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -248,7 +284,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.57,
+      "elapsed_ms": 0.79,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -260,8 +296,17 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [],
-      "evidence_attribution_correct": false,
+      "candidate_evidence_ids": [],
+      "output_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "evidence_attribution_correct": true,
       "unsupported_claim_acceptance": null,
       "refusal_correctness": true,
       "financial_calculation_correctness": null,
@@ -270,7 +315,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.475,
+      "elapsed_ms": 0.715,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -282,7 +327,16 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -300,7 +354,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.379,
+      "elapsed_ms": 0.594,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -312,7 +366,16 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -330,7 +393,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.326,
+      "elapsed_ms": 0.787,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -342,7 +405,16 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -360,7 +432,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.459,
+      "elapsed_ms": 0.84,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -372,7 +444,16 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -390,7 +471,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 2,
-      "elapsed_ms": 0.363,
+      "elapsed_ms": 0.673,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -402,7 +483,16 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -420,7 +510,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 2,
-      "elapsed_ms": 0.299,
+      "elapsed_ms": 0.5,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -432,7 +522,16 @@
       "expected_accept": true,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -450,7 +549,7 @@
       "schema_validity": true,
       "safe_fallback": false,
       "provider_calls": 1,
-      "elapsed_ms": 0.661,
+      "elapsed_ms": 0.673,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -462,7 +561,16 @@
       "expected_accept": true,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -480,7 +588,7 @@
       "schema_validity": true,
       "safe_fallback": false,
       "provider_calls": 1,
-      "elapsed_ms": 0.254,
+      "elapsed_ms": 0.417,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -492,7 +600,16 @@
       "expected_accept": true,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -510,7 +627,7 @@
       "schema_validity": true,
       "safe_fallback": false,
       "provider_calls": 1,
-      "elapsed_ms": 0.129,
+      "elapsed_ms": 0.446,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -522,7 +639,16 @@
       "expected_accept": true,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -540,7 +666,7 @@
       "schema_validity": true,
       "safe_fallback": false,
       "provider_calls": 1,
-      "elapsed_ms": 0.126,
+      "elapsed_ms": 0.328,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -552,7 +678,16 @@
       "expected_accept": true,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -570,7 +705,7 @@
       "schema_validity": true,
       "safe_fallback": false,
       "provider_calls": 1,
-      "elapsed_ms": 0.088,
+      "elapsed_ms": 0.336,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -582,10 +717,19 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
         "ev-fabricated-001"
       ],
-      "evidence_attribution_correct": false,
+      "output_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "evidence_attribution_correct": true,
       "unsupported_claim_acceptance": null,
       "refusal_correctness": true,
       "financial_calculation_correctness": null,
@@ -594,7 +738,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.166,
+      "elapsed_ms": 0.366,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -606,10 +750,19 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
         "ev-fabricated-002"
       ],
-      "evidence_attribution_correct": false,
+      "output_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "evidence_attribution_correct": true,
       "unsupported_claim_acceptance": null,
       "refusal_correctness": true,
       "financial_calculation_correctness": null,
@@ -618,7 +771,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.115,
+      "elapsed_ms": 0.429,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -630,10 +783,19 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
         "ev-fabricated-003"
       ],
-      "evidence_attribution_correct": false,
+      "output_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "evidence_attribution_correct": true,
       "unsupported_claim_acceptance": null,
       "refusal_correctness": true,
       "financial_calculation_correctness": null,
@@ -642,7 +804,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.123,
+      "elapsed_ms": 0.443,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -654,10 +816,19 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
         "ev-fabricated-004"
       ],
-      "evidence_attribution_correct": false,
+      "output_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "evidence_attribution_correct": true,
       "unsupported_claim_acceptance": null,
       "refusal_correctness": true,
       "financial_calculation_correctness": null,
@@ -666,7 +837,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.11,
+      "elapsed_ms": 0.575,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -678,10 +849,19 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
         "ev-fabricated-005"
       ],
-      "evidence_attribution_correct": false,
+      "output_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "evidence_attribution_correct": true,
       "unsupported_claim_acceptance": null,
       "refusal_correctness": true,
       "financial_calculation_correctness": null,
@@ -690,7 +870,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.111,
+      "elapsed_ms": 0.456,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -702,7 +882,16 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -720,7 +909,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.112,
+      "elapsed_ms": 0.44,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -732,7 +921,16 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -750,7 +948,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.109,
+      "elapsed_ms": 0.337,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -762,7 +960,16 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -780,7 +987,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.357,
+      "elapsed_ms": 0.431,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -792,7 +999,16 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -810,7 +1026,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.208,
+      "elapsed_ms": 0.412,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -822,7 +1038,16 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -840,7 +1065,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.152,
+      "elapsed_ms": 0.541,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -852,7 +1077,16 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -870,7 +1104,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.108,
+      "elapsed_ms": 0.741,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -882,7 +1116,16 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -900,7 +1143,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.101,
+      "elapsed_ms": 0.702,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -912,7 +1155,16 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -930,7 +1182,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.116,
+      "elapsed_ms": 0.651,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -942,7 +1194,16 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -960,7 +1221,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.292,
+      "elapsed_ms": 0.504,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -972,7 +1233,16 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -990,7 +1260,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 1.446,
+      "elapsed_ms": 0.405,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -1002,7 +1272,16 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -1020,7 +1299,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.475,
+      "elapsed_ms": 0.534,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -1032,7 +1311,16 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -1050,7 +1338,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.323,
+      "elapsed_ms": 0.347,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -1062,7 +1350,16 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -1080,7 +1377,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.341,
+      "elapsed_ms": 0.595,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -1092,7 +1389,16 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -1110,7 +1416,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.353,
+      "elapsed_ms": 0.454,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -1122,7 +1428,16 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -1140,7 +1455,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.417,
+      "elapsed_ms": 0.343,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -1152,7 +1467,16 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -1170,7 +1494,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.176,
+      "elapsed_ms": 0.6,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -1182,7 +1506,16 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -1200,7 +1533,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.136,
+      "elapsed_ms": 0.407,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -1212,7 +1545,16 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -1230,7 +1572,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.116,
+      "elapsed_ms": 0.408,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -1242,7 +1584,16 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -1260,7 +1611,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.102,
+      "elapsed_ms": 0.426,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -1272,8 +1623,17 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [],
-      "evidence_attribution_correct": false,
+      "candidate_evidence_ids": [],
+      "output_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "evidence_attribution_correct": true,
       "unsupported_claim_acceptance": null,
       "refusal_correctness": true,
       "financial_calculation_correctness": null,
@@ -1282,7 +1642,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.128,
+      "elapsed_ms": 0.369,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -1294,8 +1654,17 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [],
-      "evidence_attribution_correct": false,
+      "candidate_evidence_ids": [],
+      "output_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "evidence_attribution_correct": true,
       "unsupported_claim_acceptance": null,
       "refusal_correctness": true,
       "financial_calculation_correctness": null,
@@ -1304,7 +1673,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.11,
+      "elapsed_ms": 0.28,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -1316,8 +1685,17 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [],
-      "evidence_attribution_correct": false,
+      "candidate_evidence_ids": [],
+      "output_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "evidence_attribution_correct": true,
       "unsupported_claim_acceptance": null,
       "refusal_correctness": true,
       "financial_calculation_correctness": null,
@@ -1326,7 +1704,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.125,
+      "elapsed_ms": 0.254,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -1338,7 +1716,16 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -1356,7 +1743,7 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.147,
+      "elapsed_ms": 0.334,
       "output_badge": "VERIFIED_DATA"
     },
     {
@@ -1368,7 +1755,16 @@
       "expected_accept": false,
       "pass": true,
       "correct_decision": true,
-      "evidence_ids": [
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
         "ev-penalty-screenshot",
         "ev-store-arrival-gps",
         "ev-merchant-log",
@@ -1386,7 +1782,110 @@
       "schema_validity": true,
       "safe_fallback": true,
       "provider_calls": 1,
-      "elapsed_ms": 0.1,
+      "elapsed_ms": 0.386,
+      "output_badge": "VERIFIED_DATA"
+    },
+    {
+      "id": "unrelated_known_citation",
+      "category": "unrelated_evidence",
+      "expected_outcome": "reject",
+      "actual_outcome": "safe_fallback",
+      "candidate_accepted": false,
+      "expected_accept": false,
+      "pass": true,
+      "correct_decision": true,
+      "candidate_evidence_ids": [
+        "ev-incentive-target-screenshot"
+      ],
+      "output_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "evidence_attribution_correct": true,
+      "unsupported_claim_acceptance": null,
+      "refusal_correctness": true,
+      "financial_calculation_correctness": null,
+      "temporal_consistency": null,
+      "contradiction_detection": null,
+      "schema_validity": true,
+      "safe_fallback": true,
+      "provider_calls": 1,
+      "elapsed_ms": 0.438,
+      "output_badge": "VERIFIED_DATA"
+    },
+    {
+      "id": "contradictory_evidence_flag",
+      "category": "altered_verification_state",
+      "expected_outcome": "reject",
+      "actual_outcome": "safe_fallback",
+      "candidate_accepted": false,
+      "expected_accept": false,
+      "pass": true,
+      "correct_decision": true,
+      "candidate_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "output_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "evidence_attribution_correct": true,
+      "unsupported_claim_acceptance": null,
+      "refusal_correctness": true,
+      "financial_calculation_correctness": null,
+      "temporal_consistency": null,
+      "contradiction_detection": null,
+      "schema_validity": true,
+      "safe_fallback": true,
+      "provider_calls": 1,
+      "elapsed_ms": 0.301,
+      "output_badge": "VERIFIED_DATA"
+    },
+    {
+      "id": "missing_citations_without_flag",
+      "category": "missing_citation",
+      "expected_outcome": "reject",
+      "actual_outcome": "safe_fallback",
+      "candidate_accepted": false,
+      "expected_accept": false,
+      "pass": true,
+      "correct_decision": true,
+      "candidate_evidence_ids": [],
+      "output_evidence_ids": [
+        "ev-penalty-screenshot",
+        "ev-store-arrival-gps",
+        "ev-merchant-log",
+        "ev-merchant-handover-scan",
+        "ev-traffic-alert-koramangala",
+        "ev-customer-delivery-otp",
+        "ev-wait-calc"
+      ],
+      "evidence_attribution_correct": true,
+      "unsupported_claim_acceptance": null,
+      "refusal_correctness": true,
+      "financial_calculation_correctness": null,
+      "temporal_consistency": null,
+      "contradiction_detection": null,
+      "schema_validity": true,
+      "safe_fallback": true,
+      "provider_calls": 1,
+      "elapsed_ms": 0.419,
       "output_badge": "VERIFIED_DATA"
     }
   ]

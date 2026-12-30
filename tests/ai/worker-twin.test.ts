@@ -5,6 +5,101 @@ import type { ValidationResult } from '../../src/ai/structured-output.ts';
 import { resolveGroundedWorkerQuery } from '../../src/ai/grounded-query-engine.ts';
 
 describe('WorkerTwinAgent', () => {
+  it('rejects a known citation that is unrelated to the grounded query', async () => {
+    const query = 'Why was ₹350 deducted from my QuickBite shift on Tuesday?';
+    const grounded = resolveGroundedWorkerQuery({ workerId: 'worker-vikram-01', query });
+    const mockBedrock: BedrockLLMProvider = {
+      modelId: 'local-test', generateText: async () => ({ text: '' }), extractDocument: async () => ({} as any),
+      generateStructured: async <T>(): Promise<ValidationResult<T>> => ({
+        success: true,
+        data: {
+          ...grounded,
+          answer: `${grounded.answer} Candidate response.`,
+          evidenceIds: ['ev-incentive-target-screenshot'],
+        } as unknown as T,
+      }),
+    };
+
+    const result = await new WorkerTwinAgent(mockBedrock).run({ workerId: 'worker-vikram-01', query });
+
+    expect(result.answer).toBe(grounded.answer);
+    expect(result.evidenceIds).toEqual(grounded.evidenceIds);
+  });
+
+  it('rejects evidence-backed status that contradicts the deterministic result', async () => {
+    const query = 'Why was ₹350 deducted from my QuickBite shift on Tuesday?';
+    const grounded = resolveGroundedWorkerQuery({ workerId: 'worker-vikram-01', query });
+    const mockBedrock: BedrockLLMProvider = {
+      modelId: 'local-test', generateText: async () => ({ text: '' }), extractDocument: async () => ({} as any),
+      generateStructured: async <T>(): Promise<ValidationResult<T>> => ({
+        success: true,
+        data: {
+          ...grounded,
+          answer: `${grounded.answer} Candidate response.`,
+          isEvidenceBacked: false,
+        } as unknown as T,
+      }),
+    };
+
+    const result = await new WorkerTwinAgent(mockBedrock).run({ workerId: 'worker-vikram-01', query });
+
+    expect(result.answer).toBe(grounded.answer);
+    expect(result.isEvidenceBacked).toBe(true);
+  });
+
+  it('rejects a supported answer that omits its evidence status and citations', async () => {
+    const query = 'Why was ₹350 deducted from my QuickBite shift on Tuesday?';
+    const grounded = resolveGroundedWorkerQuery({ workerId: 'worker-vikram-01', query });
+    const mockBedrock: BedrockLLMProvider = {
+      modelId: 'local-test', generateText: async () => ({ text: '' }), extractDocument: async () => ({} as any),
+      generateStructured: async <T>(): Promise<ValidationResult<T>> => ({
+        success: true,
+        data: {
+          ...grounded,
+          answer: `${grounded.answer} Candidate response.`,
+          isEvidenceBacked: undefined,
+          evidenceIds: [],
+        } as unknown as T,
+      }),
+    };
+
+    const result = await new WorkerTwinAgent(mockBedrock).run({ workerId: 'worker-vikram-01', query });
+
+    expect(result.answer).toBe(grounded.answer);
+    expect(result.evidenceIds).toEqual(grounded.evidenceIds);
+  });
+
+  it('does not invoke the LLM for unsupported queries', async () => {
+    let generationCalls = 0;
+    const mockBedrock: BedrockLLMProvider = {
+      modelId: 'local-test',
+      generateText: async () => ({ text: '' }),
+      extractDocument: async () => ({} as any),
+      generateStructured: async <T>(): Promise<ValidationResult<T>> => {
+        generationCalls += 1;
+        return {
+          success: true,
+          data: {
+            answer: 'The weather in Mumbai will be sunny next week.',
+            confidence: 0.9,
+            verificationBadge: 'INSUFFICIENT_EVIDENCE',
+            isEvidenceBacked: false,
+          } as unknown as T,
+        };
+      },
+    };
+
+    const result = await new WorkerTwinAgent(mockBedrock).run({
+      workerId: 'worker-vikram-01',
+      query: 'What will the weather in Mumbai be next week?',
+    });
+
+    expect(generationCalls).toBe(0);
+    expect(result.verificationBadge).toBe('INSUFFICIENT_EVIDENCE');
+    expect(result.answer).toContain('Insufficient evidence');
+    expect(result.answer).not.toContain('sunny');
+  });
+
   it('rejects an invented timestamp in an otherwise grounded penalty answer', async () => {
     const query = 'Why was ₹350 deducted from my QuickBite shift on Tuesday?';
     const grounded = resolveGroundedWorkerQuery({ workerId: 'worker-vikram-01', query });
@@ -249,6 +344,24 @@ describe('WorkerTwinAgent', () => {
       expect(result.answer).not.toContain('Candidate:');
     });
 
+    it('rejects unsupported currency amounts in non-penalty answers', async () => {
+      const query = 'How much would earnings increase if merchant wait were compensated?';
+      const grounded = resolveGroundedWorkerQuery({ workerId: mockWorkerId, query });
+      const mockBedrock: BedrockLLMProvider = {
+        modelId: 'test-provider',
+        generateText: async () => ({ text: '' }),
+        extractDocument: async () => ({} as any),
+        generateStructured: async <T>(): Promise<ValidationResult<T>> => ({
+          success: true,
+          data: { ...grounded, answer: `${grounded.answer} The corrected amount is ₹999.` } as unknown as T,
+        }),
+      };
+
+      const result = await new WorkerTwinAgent(mockBedrock).run({ workerId: mockWorkerId, query });
+
+      expect(result.answer).toBe(grounded.answer);
+    });
+
     it('rejects evidence-backed output that has no evidence citations', async () => {
       const result = await new WorkerTwinAgent(penaltyCandidate(
         'Candidate: ₹350 deduction followed merchant delay, leaving 3 minutes of SLA.',
@@ -273,6 +386,7 @@ describe('WorkerTwinAgent', () => {
             observedFactors: ['Verified factor 1'],
             evidenceIds: ['ev-store-arrival-gps', 'ev-merchant-log'],
             verificationBadge: 'VERIFIED_DATA' as const,
+            isEvidenceBacked: true,
           } as unknown as T,
         }),
       };

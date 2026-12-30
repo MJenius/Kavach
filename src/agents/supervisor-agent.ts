@@ -46,7 +46,7 @@ export class SupervisorAgent implements Agent<SupervisorInput, SupervisorOutput>
 
   constructor(bedrock?: BedrockLLMProvider | null) {
     const config = getAgentRuntimeConfig();
-    this.bedrock = bedrock ?? (config.useBedrock ? new BedrockMantleAIService() : null);
+    this.bedrock = bedrock === undefined ? (config.useBedrock ? new BedrockMantleAIService() : null) : bedrock;
     this.forensicsAgent = new ForensicsAgent(this.bedrock);
     this.earningsAgent = new EarningsAgent(this.bedrock);
     this.policyAgent = new PolicyAgent(this.bedrock);
@@ -73,7 +73,39 @@ export class SupervisorAgent implements Agent<SupervisorInput, SupervisorOutput>
       };
     }
 
-    // Default or INVESTIGATE_CASE: Orchestrate Forensics, Earnings, and Policy agents concurrently
+    if (input.action === 'ANALYZE_EARNINGS') {
+      const earnings = await this.earningsAgent.run({ workerId: input.workerId });
+      return {
+        status: 'COMPLETED',
+        summary: `Earnings analysis: gross ₹${earnings.summary.grossEarnings}; net ₹${earnings.summary.netEarnings}.`,
+        agentResults: { earnings },
+      };
+    }
+
+    if (input.action === 'RECONSTRUCT_TRIP') {
+      const requestedTrip =
+        input.tripId?.trim() ||
+        (typeof input.payload?.tripId === 'string' ? input.payload.tripId.trim() : '');
+      if (!requestedTrip) {
+        return {
+          status: 'NEEDS_EVIDENCE',
+          summary: 'A trip ID is required for reconstruction.',
+          agentResults: {},
+        };
+      }
+      const forensics = await this.forensicsAgent.run({ tripId: requestedTrip });
+      return {
+        status: 'COMPLETED',
+        summary: `Trip ${requestedTrip}: recorded waiting duration ${forensics.reconstruction.waitingDurationSeconds}s; transit duration ${forensics.reconstruction.transitDurationSeconds}s.`,
+        agentResults: { forensics },
+      };
+    }
+
+    if (input.action !== 'INVESTIGATE_CASE') {
+      throw new Error('Unsupported supervisor action');
+    }
+
+    // Full investigations orchestrate all required specialists concurrently.
     const [forensicsRes, earningsRes, policyRes] = await Promise.all([
       this.forensicsAgent.run({ tripId }),
       this.earningsAgent.run({ workerId: input.workerId }),
